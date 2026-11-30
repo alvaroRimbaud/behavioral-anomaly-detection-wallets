@@ -1,0 +1,131 @@
+name: T12 C1 - definitive 500x5
+
+on:
+  push:
+    branches: [experiments/c1-500x5]
+    paths: ['.github/workflows/c1-500x5.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  MPLBACKEND: Agg
+
+jobs:
+  experiment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        seed: [42, 43, 44, 45, 46]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 93180e744592665693326218301d9e2793e6698a
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 matplotlib==3.10.8
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - name: Record protocol before training
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          mkdir -p outputs_final_500x5/seed_$SEED
+          python - <<'PY'
+          import os, json, platform, datetime, subprocess
+          from pathlib import Path
+          seed=int(os.environ["SEED"])
+          out=Path(f"outputs_final_500x5/seed_{seed}")
+          data=dict(date_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(), commit=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(), python=platform.python_version(), platform=platform.platform(), cpu=platform.processor(), logical_cpu=os.cpu_count(), users=500, transactions_per_user=100, seed=seed, seeds=[42,43,44,45,46], tuning="full", bootstrap=1000, bootstrap_unit="user", justification="Predefined 500x5 fallback due to limited compute and failed local execution; selected before definitive metrics, as required by advisor C1 on 2026-11-26.")
+          (out/"protocolo_ejecutado.json").write_text(json.dumps(data,indent=2))
+          (out/"dependencias.txt").write_text(subprocess.check_output(["python","-m","pip","freeze"],text=True))
+          PY
+          lscpu > outputs_final_500x5/seed_$SEED/hardware.txt
+      - name: Run automated tests
+        shell: bash
+        run: python -m unittest discover -s tests -v 2>&1 | tee outputs_final_500x5/seed_${{ matrix.seed }}/pruebas.log
+      - name: Run full experimental seed
+        shell: bash
+        run: |
+          python -u run_multiseed.py --users 500 --seeds ${{ matrix.seed }} --tuning full --bootstrap 1000 --output outputs_final_500x5 --resume 2>&1 | tee outputs_final_500x5/seed_${{ matrix.seed }}/ejecucion.log
+      - name: Validate completed seed
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          python - <<'PY'
+          import os, pandas as pd
+          from pathlib import Path
+          from run_multiseed import completed_seed
+          seed=int(os.environ["SEED"])
+          p=Path(f"outputs_final_500x5/seed_{seed}")
+          assert completed_seed(p,seed=seed,users=500,tuning="full",bootstrap=1000)
+          assert len(pd.read_csv(p/"hyperparameter_search.csv")) == 66
+          assert len(pd.read_csv(p/"metrics_global.csv")) == 6
+          print("Validated full protocol and 66 candidates")
+          PY
+      - name: Preserve seed outputs and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seed_${{ matrix.seed }}
+          path: outputs_final_500x5/seed_${{ matrix.seed }}/
+          if-no-files-found: warn
+          retention-days: 30
+
+  consolidate:
+    needs: experiment
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 93180e744592665693326218301d9e2793e6698a
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Install pinned CPU dependencies
+        run: |
+          python -m pip install numpy==2.3.5 pandas==2.2.3 scikit-learn==1.8.0 matplotlib==3.10.8
+          python -m pip install torch==2.10.0+cpu --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seed_*
+          path: outputs_final_500x5
+          merge-multiple: false
+      - name: Validate and consolidate five completed seeds
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from run_multiseed import completed_seed, aggregate
+          root=Path("outputs_final_500x5")
+          seeds=[42,43,44,45,46]
+          for seed in seeds:
+              assert completed_seed(root/f"seed_{seed}",seed=seed,users=500,tuning="full",bootstrap=1000), seed
+          aggregate(root,seeds)
+          PY
+          python analyze_pi14.py --input outputs_final_500x5 --output outputs_final_500x5/analysis_pi14
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("outputs_final_500x5/analysis_pi14/estado_analisis.json")
+          s=json.loads(p.read_text())
+          assert s["is_definitive"] and s["n_seeds_complete"]==5
+          print(s)
+          PY
+          (cd outputs_final_500x5 && find . -type f ! -name SHA256SUMS.txt -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: T12_C1_500x5_definitivo
+          path: outputs_final_500x5/
+          if-no-files-found: error
+          retention-days: 30
