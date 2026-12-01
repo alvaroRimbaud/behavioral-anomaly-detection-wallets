@@ -1,0 +1,310 @@
+{
+  "id": 46549909111,
+  "head_sha": "400d95107f5e0814e2876982fde61a46e390e92e",
+  "head_branch": "experiments/group-a-closure",
+  "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111",
+  "run_attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "event": "workflow_dispatch",
+  "run_started_at": "2026-12-01T01:00:55Z",
+  "updated_at": "2026-12-01T01:39:46Z",
+  "jobs": [
+    {
+      "id": 142310241738,
+      "name": "plan",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310241738",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:00:58Z",
+      "completed_at": "2026-12-01T01:01:03Z"
+    },
+    {
+      "id": 142310242296,
+      "name": "verify",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310242296",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:00:59Z",
+      "completed_at": "2026-12-01T01:02:08Z"
+    },
+    {
+      "id": 142310804315,
+      "name": "experiment (a1-external, 45, IF AE LOF, external_raw external_hybrid, external_raw-external_hybri...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804315",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:14:21Z",
+      "completed_at": "2026-12-01T01:21:35Z"
+    },
+    {
+      "id": 142310804340,
+      "name": "experiment (a2, 44, IF AE LOF, b0 b1 b2 b5 b10 b20, b0-b1-b2-b5-b10-b20-IF-AE-LOF)",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804340",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:20:20Z",
+      "completed_at": "2026-12-01T01:30:11Z"
+    },
+    {
+      "id": 142310804346,
+      "name": "experiment (a1-internal, 46, IF AE LOF, raw reduced full harmonized_raw harmonized_hybrid, raw-re...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804346",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:02:10Z",
+      "completed_at": "2026-12-01T01:10:43Z"
+    },
+    {
+      "id": 142310804373,
+      "name": "experiment (a1-external, 46, IF AE LOF, external_raw external_hybrid, external_raw-external_hybri...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804373",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:14:26Z",
+      "completed_at": "2026-12-01T01:24:22Z"
+    },
+    {
+      "id": 142310804384,
+      "name": "experiment (a2, 43, IF AE LOF, b0 b1 b2 b5 b10 b20, b0-b1-b2-b5-b10-b20-IF-AE-LOF)",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804384",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:19:58Z",
+      "completed_at": "2026-12-01T01:31:30Z"
+    },
+    {
+      "id": 142310804387,
+      "name": "experiment (a1-internal, 43, IF AE LOF, raw reduced full harmonized_raw harmonized_hybrid, raw-re...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804387",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:02:53Z",
+      "completed_at": "2026-12-01T01:10:22Z"
+    },
+    {
+      "id": 142310804423,
+      "name": "experiment (a1-internal, 45, IF AE LOF, raw reduced full harmonized_raw harmonized_hybrid, raw-re...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804423",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:02:10Z",
+      "completed_at": "2026-12-01T01:14:19Z"
+    },
+    {
+      "id": 142310804436,
+      "name": "experiment (a2, 46, IF AE LOF, b0 b1 b2 b5 b10 b20, b0-b1-b2-b5-b10-b20-IF-AE-LOF)",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804436",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:24:24Z",
+      "completed_at": "2026-12-01T01:34:20Z"
+    },
+    {
+      "id": 142310804444,
+      "name": "experiment (a2, 45, IF AE LOF, b0 b1 b2 b5 b10 b20, b0-b1-b2-b5-b10-b20-IF-AE-LOF)",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804444",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:21:43Z",
+      "completed_at": "2026-12-01T01:31:40Z"
+    },
+    {
+      "id": 142310804451,
+      "name": "experiment (a2, 42, IF AE LOF, b0 b1 b2 b5 b10 b20, b0-b1-b2-b5-b10-b20-IF-AE-LOF)",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804451",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:18:48Z",
+      "completed_at": "2026-12-01T01:28:44Z"
+    },
+    {
+      "id": 142310804464,
+      "name": "experiment (a1-external, 43, IF AE LOF, external_raw external_hybrid, external_raw-external_hybri...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804464",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:10:45Z",
+      "completed_at": "2026-12-01T01:20:18Z"
+    },
+    {
+      "id": 142310804470,
+      "name": "experiment (a1-internal, 42, IF AE LOF, raw reduced full harmonized_raw harmonized_hybrid, raw-re...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804470",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:02:10Z",
+      "completed_at": "2026-12-01T01:14:24Z"
+    },
+    {
+      "id": 142310804578,
+      "name": "experiment (a1-external, 44, IF AE LOF, external_raw external_hybrid, external_raw-external_hybri...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804578",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:12:00Z",
+      "completed_at": "2026-12-01T01:18:46Z"
+    },
+    {
+      "id": 142310804586,
+      "name": "experiment (a1-external, 42, IF AE LOF, external_raw external_hybrid, external_raw-external_hybri...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804586",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:10:24Z",
+      "completed_at": "2026-12-01T01:19:57Z"
+    },
+    {
+      "id": 142310804662,
+      "name": "experiment (a1-internal, 44, IF AE LOF, raw reduced full harmonized_raw harmonized_hybrid, raw-re...",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142310804662",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:03:04Z",
+      "completed_at": "2026-12-01T01:11:58Z"
+    },
+    {
+      "id": 142325664324,
+      "name": "consolidate",
+      "html_url": "https://github.com/alvaroRimbaud/behavioral-anomaly-detection-wallets/actions/runs/46549909111/job/142325664324",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-01T01:34:23Z",
+      "completed_at": "2026-12-01T01:39:45Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 15442577023,
+      "name": "ga-a2-44-1",
+      "size_in_bytes": 2211696,
+      "digest": "sha256:1896dfeb0d213b8d79ff15a5f49b1d18c829a06fcdf62b423225bf196c08c7ae",
+      "created_at": "2026-12-01T01:30:10Z",
+      "expires_at": "2026-12-31T01:30:09Z"
+    },
+    {
+      "id": 15442550001,
+      "name": "ga-a1-external-43-1",
+      "size_in_bytes": 2286601,
+      "digest": "sha256:cec5ae3a77bdea1eef1b939f28c86255f481551fcf15012587b0623cd12a2bb7",
+      "created_at": "2026-12-01T01:20:16Z",
+      "expires_at": "2026-12-31T01:20:15Z"
+    },
+    {
+      "id": 15442406917,
+      "name": "ga-a2-42-1",
+      "size_in_bytes": 2212650,
+      "digest": "sha256:28969c627f3bb4a156ff5016ec35b82dd3f4215243c5b7c803a7390133bbb31a",
+      "created_at": "2026-12-01T01:28:42Z",
+      "expires_at": "2026-12-31T01:28:41Z"
+    },
+    {
+      "id": 15442302637,
+      "name": "T12-Grupo-A-full-1",
+      "size_in_bytes": 3179180,
+      "digest": "sha256:b2613ed64e27340c9693f10266d2d1a927dd5f28ab29d93b57f8a1e29d3a5d72",
+      "created_at": "2026-12-01T01:39:43Z",
+      "expires_at": "2026-12-31T01:39:42Z"
+    },
+    {
+      "id": 15442195183,
+      "name": "ga-a1-external-42-1",
+      "size_in_bytes": 2251842,
+      "digest": "sha256:03caeafbc18bcb822378f182c9e8598a32a48576b68fb0d3d258cf017761fb90",
+      "created_at": "2026-12-01T01:19:52Z",
+      "expires_at": "2026-12-31T01:19:50Z"
+    },
+    {
+      "id": 15441849313,
+      "name": "ga-a2-46-1",
+      "size_in_bytes": 2213933,
+      "digest": "sha256:83439b60e7f7551104c50e7d03e18b0b74af606fed2125ce20a44875d095e797",
+      "created_at": "2026-12-01T01:34:16Z",
+      "expires_at": "2026-12-31T01:34:14Z"
+    },
+    {
+      "id": 15441820183,
+      "name": "ga-a1-internal-43-1",
+      "size_in_bytes": 1719635,
+      "digest": "sha256:893e111d54bc4f2e879b789a1bb2d17fc2bee9ebf4b61a006f46c9850ff47fec",
+      "created_at": "2026-12-01T01:10:19Z",
+      "expires_at": "2026-12-31T01:10:18Z"
+    },
+    {
+      "id": 15441771692,
+      "name": "ga-a1-external-44-1",
+      "size_in_bytes": 2346685,
+      "digest": "sha256:083b48829bd904a82bf29cc18b7e7e4e2b9952a21d3bea485365481cb12c7a48",
+      "created_at": "2026-12-01T01:18:41Z",
+      "expires_at": "2026-12-31T01:18:39Z"
+    },
+    {
+      "id": 15441758880,
+      "name": "ga-a2-43-1",
+      "size_in_bytes": 2213515,
+      "digest": "sha256:4bb5e164d4604da27941c5e71ee3c8b96284c78915edb9800b4c668ac2b7ccbc",
+      "created_at": "2026-12-01T01:31:27Z",
+      "expires_at": "2026-12-31T01:31:26Z"
+    },
+    {
+      "id": 15441691008,
+      "name": "ga-a1-internal-45-1",
+      "size_in_bytes": 1720785,
+      "digest": "sha256:b4bdd40dbd618dd0b82989851a3de1a27cba21ece6e7110c224596d539f1d44b",
+      "created_at": "2026-12-01T01:14:16Z",
+      "expires_at": "2026-12-31T01:14:16Z"
+    },
+    {
+      "id": 15441459570,
+      "name": "ga-a2-45-1",
+      "size_in_bytes": 2212892,
+      "digest": "sha256:c8a50b4b076eb672e8740286851e29a2802647471db6b7a84615841db7928edd",
+      "created_at": "2026-12-01T01:31:35Z",
+      "expires_at": "2026-12-31T01:31:33Z"
+    },
+    {
+      "id": 15441398423,
+      "name": "ga-a1-external-46-1",
+      "size_in_bytes": 2294669,
+      "digest": "sha256:85d6979144fe2757954a1f921cdc9c9a87a25e4c23f243c6f1dee8045b18ccb1",
+      "created_at": "2026-12-01T01:24:18Z",
+      "expires_at": "2026-12-31T01:24:17Z"
+    },
+    {
+      "id": 15440638700,
+      "name": "ga-a1-internal-44-1",
+      "size_in_bytes": 1719941,
+      "digest": "sha256:551f7848668b6ff1e4ee8bc415aba75e006ab5ec000c03e74b18b1cb6a0eb58b",
+      "created_at": "2026-12-01T01:11:54Z",
+      "expires_at": "2026-12-31T01:11:52Z"
+    },
+    {
+      "id": 15440513706,
+      "name": "ga-a1-internal-46-1",
+      "size_in_bytes": 1723196,
+      "digest": "sha256:c1017539a4f675e1b0c994f3b9b914b4af4357ceba1d96171c8004a325424254",
+      "created_at": "2026-12-01T01:10:41Z",
+      "expires_at": "2026-12-31T01:10:40Z"
+    },
+    {
+      "id": 15440419686,
+      "name": "ga-a1-external-45-1",
+      "size_in_bytes": 2342781,
+      "digest": "sha256:2c7e97a0f34c56052dcf2b70d21c15d93c43748f25f6eed9988c99a997aa118b",
+      "created_at": "2026-12-01T01:21:31Z",
+      "expires_at": "2026-12-31T01:21:30Z"
+    },
+    {
+      "id": 15439879218,
+      "name": "ga-a1-internal-42-1",
+      "size_in_bytes": 1721717,
+      "digest": "sha256:33085076af92283957c1ae13a1d88fa6b4e41d445f61501ac680193fda513769",
+      "created_at": "2026-12-01T01:14:22Z",
+      "expires_at": "2026-12-31T01:14:21Z"
+    }
+  ],
+  "related_runs": {
+    "c1": 46482886889,
+    "smoke": 46549799888
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "run_id": 46482886889,
+  "artifact_id": 15408733384,
+  "scientific_commit": "93180e744592665693326218301d9e2793e6698a",
+  "workflow_commit": "8b880df08957fd6f085454a25343afba1e512f53",
+  "sha256": {
+    "metrics_all_seeds.csv": "01d44ea402e42388ab6c36bcec6efe631770b65dad1f80cc2705b9c096960095",
+    "precision_at_k_all_seeds.csv": "5cec57679121703c27fc886ff4cb8ece89214a5c62a3cb0762bb995ab021e4bb",
+    "seed_42/transactions_demo.csv": "ede97c19ba1540607e7b6d801b8bff71e1ef359b674476c1a87a5fd3285a5f0d",
+    "seed_43/transactions_demo.csv": "7fa0a4592f6a36a04462c5112d6bd7ee1635b4e56d21bc09b1b3e5fd5e29f57b",
+    "seed_44/transactions_demo.csv": "60be926d249bab3ff6761e0c860648580a2893f1844c0693498166af186dedba",
+    "seed_45/transactions_demo.csv": "e5a1c325b9e25263742bcec606c3bd30ada90797a556519ddd49e81b74d61780",
+    "seed_46/transactions_demo.csv": "60e28f260114f01cb5a3bc5b3c201d74729d59ca59fc12d0cf2c38b680287310"
+  }
+}

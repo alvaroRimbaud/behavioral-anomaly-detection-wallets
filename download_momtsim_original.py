@@ -17,7 +17,11 @@ DATASET_ID = 'zhj366m53p'
 VERSION = 2
 DOI = '10.17632/zhj366m53p.2'
 OFFICIAL = f'https://data.mendeley.com/datasets/{DATASET_ID}/{VERSION}'
-API = f'https://api.data.mendeley.com/datasets/publics/{DATASET_ID}/files?version={VERSION}'
+API = (f'https://data.mendeley.com/public-api/datasets/{DATASET_ID}/files'
+       f'?folder_id=root&version={VERSION}&$start=0&$limit=1000')
+ORIGINAL_NAME = 'MoMTSim_20240722202413_1000_dataset.csv'
+ORIGINAL_BYTES = 366397921
+ORIGINAL_SHA256 = '99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7'
 
 
 def sha256(path: Path) -> str:
@@ -48,7 +52,7 @@ def parse_catalog(data: object) -> list[dict]:
 
 
 def load_catalog() -> list[dict]:
-    req = urllib.request.Request(API, headers={'Accept':'application/json',
+    req = urllib.request.Request(API, headers={'Accept':'application/vnd.mendeley-public-dataset.1+json',
                                                'User-Agent':'T12-academic-research/1.0'})
     with urllib.request.urlopen(req, timeout=40) as response:
         return parse_catalog(json.load(response))
@@ -72,6 +76,17 @@ def provenance(path: Path, metadata: dict | None = None) -> dict:
     return info
 
 
+def verify_original(path: Path, metadata: dict) -> dict:
+    if (path.name != ORIGINAL_NAME or path.stat().st_size != ORIGINAL_BYTES
+            or metadata.get('filename') != ORIGINAL_NAME
+            or metadata.get('size') != ORIGINAL_BYTES
+            or metadata.get('source_sha256') != ORIGINAL_SHA256):
+        raise ValueError('Expected the exact MoMTSim v2 file used by O2')
+    checked = provenance(path, metadata)
+    checked['license'] = 'CC BY 4.0'
+    return checked
+
+
 def download_file(info: dict, dest_dir: Path) -> Path:
     url = info.get('download_url')
     if not url:
@@ -90,8 +105,9 @@ def download_file(info: dict, dest_dir: Path) -> Path:
                 output.write(b)
         if info.get('size') and part.stat().st_size != int(info['size']):
             raise ValueError('Download size mismatch')
-        part.rename(dest)
-        provenance(dest, info)
+        if info.get('source_sha256') and sha256(part) != info['source_sha256']:
+            raise ValueError('Download SHA256 mismatch')
+        part.replace(dest)
         return dest
     finally:
         if part.exists():
@@ -119,9 +135,13 @@ def main():
         raise SystemExit('Mendeley returned no CSV file metadata; inspect the official web page manually.')
     print(json.dumps(catalog,indent=2,ensure_ascii=False))
     if a.download:
-        files=sorted(catalog,key=lambda x:('1000_dataset' not in x['filename'], x['filename']))
-        local=download_file(files[0],a.output)
-        meta=provenance(local,files[0])
+        original = next((f for f in catalog if f['filename'] == ORIGINAL_NAME), None)
+        if original is None:
+            raise SystemExit('The exact O2 reference file is absent from the v2 catalog.')
+        local = a.output / ORIGINAL_NAME
+        if not local.is_file():
+            local = download_file(original, a.output)
+        meta = verify_original(local, original)
         (a.output/'momtsim_provenance.json').write_text(json.dumps(meta,indent=2,ensure_ascii=False),encoding='utf-8')
         print('Downloaded:',local,'SHA256:',meta['sha256'])
 

@@ -1,0 +1,32 @@
+{
+  "expected": 195,
+  "completed": 195,
+  "coverage": 1.0,
+  "smoke": false,
+  "all_combinations_present": true,
+  "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+  "by_experiment": {
+    "a1-internal": {
+      "completed": 75,
+      "expected": 75,
+      "coverage": 1.0
+    },
+    "a1-external": {
+      "completed": 30,
+      "expected": 30,
+      "coverage": 1.0
+    },
+    "a2": {
+      "completed": 90,
+      "expected": 90,
+      "coverage": 1.0
+    }
+  },
+  "github_run_ids": [
+    "46549909111"
+  ],
+  "c1_rows_compared": 45,
+  "c1_rows_matching": 44,
+  "paired_contrasts_completed": 150,
+  "paired_contrasts_expected": 150
+}

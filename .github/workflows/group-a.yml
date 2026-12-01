@@ -1,0 +1,186 @@
+name: T12 Grupo A - A1 y A2
+
+on:
+  push:
+    branches: [experiments/group-a-closure]
+    paths: ['.github/workflows/group-a.yml', '.github/group-a-full']
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'smoke o full'
+        type: choice
+        options: [smoke, full]
+        default: smoke
+      experiments:
+        description: 'a1-internal,a1-external,a2 (vacío = todos)'
+        type: string
+      seeds:
+        description: '42,43,44,45,46 (vacío = todas en full, 42 en smoke)'
+        type: string
+      models:
+        description: 'IF,AE,LOF (vacío = todos)'
+        type: string
+      configs:
+        description: 'raw,reduced,full,harmonized_raw,harmonized_hybrid,external_raw,external_hybrid'
+        type: string
+      levels:
+        description: '0,1,2,5,10,20 (vacío = todos)'
+        type: string
+      prior_runs:
+        description: 'IDs de runs anteriores del mismo commit, separados por comas'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+  PYTHONUNBUFFERED: '1'
+  MPLBACKEND: Agg
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      profile: ${{ steps.matrix.outputs.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+      - name: Prepare matrix
+        id: matrix
+        env:
+          PROFILE: ${{ inputs.profile || 'smoke' }}
+          EVENT: ${{ github.event_name }}
+          EXPERIMENTS: ${{ inputs.experiments }}
+          SEEDS: ${{ inputs.seeds }}
+          MODELS: ${{ inputs.models }}
+          CONFIGS: ${{ inputs.configs }}
+          LEVELS: ${{ inputs.levels }}
+          PRIOR_RUNS: ${{ inputs.prior_runs }}
+        run: |
+          if [[ "$EVENT" == push && -f .github/group-a-full ]]; then PROFILE=full; fi
+          opts=()
+          if [[ "$PROFILE" == smoke ]]; then opts+=(--smoke); fi
+          python group_a_matrix.py --experiments "$EXPERIMENTS" --seeds "$SEEDS" --models "$MODELS" \
+            --configs "$CONFIGS" --levels "$LEVELS" --prior-runs "$PRIOR_RUNS" "${opts[@]}"
+          echo "profile=$PROFILE" >> "$GITHUB_OUTPUT"
+
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+          cache: pip
+          cache-dependency-path: requirements-group-a.lock
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-group-a.lock
+      - run: python -m unittest discover -s tests -v
+
+  experiment:
+    needs: [plan, verify]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      EXPERIMENT: ${{ matrix.experiment }}
+      SEED: ${{ matrix.seed }}
+      MODELS: ${{ matrix.models }}
+      CONFIGS: ${{ matrix.configs }}
+      PROFILE: ${{ needs.plan.outputs.profile }}
+      CACHE_PREFIX: ga-${{ github.sha }}-${{ needs.plan.outputs.profile }}-${{ matrix.experiment }}-${{ matrix.seed }}-${{ matrix.key }}-
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+          cache: pip
+          cache-dependency-path: requirements-group-a.lock
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-group-a.lock
+      - uses: actions/cache@v4
+        if: matrix.experiment == 'a1-external'
+        with:
+          path: data/external
+          key: momtsim-v2-99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7
+      - name: Fetch and verify MoMTSim v2
+        if: matrix.experiment == 'a1-external'
+        run: python download_momtsim_original.py --download --output data/external
+      - uses: actions/cache/restore@v4
+        with:
+          path: outputs_group_a
+          key: ${{ env.CACHE_PREFIX }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: ${{ env.CACHE_PREFIX }}
+      - name: Run experiment and record resources
+        run: |
+          mkdir -p outputs_group_a
+          python -m pip freeze > outputs_group_a/dependencies.txt
+          lscpu > outputs_group_a/hardware.txt
+          opts=()
+          if [[ "$PROFILE" == smoke ]]; then opts+=(--smoke); fi
+          if [[ "$EXPERIMENT" == a1-external ]]; then
+            opts+=(--data data/external/MoMTSim_20240722202413_1000_dataset.csv)
+            opts+=(--provenance data/external/momtsim_provenance.json)
+          fi
+          read -ra models <<< "$MODELS"
+          read -ra configs <<< "$CONFIGS"
+          python -u run_group_a.py --experiment "$EXPERIMENT" --seed "$SEED" \
+            --models "${models[@]}" --configs "${configs[@]}" --output outputs_group_a --resume \
+            "${opts[@]}" 2>&1 | tee outputs_group_a/execution.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ga-${{ matrix.experiment }}-${{ matrix.seed }}-${{ github.run_attempt }}
+          path: outputs_group_a/
+          retention-days: 30
+      - uses: actions/cache/save@v4
+        if: always() && !cancelled()
+        with:
+          path: outputs_group_a
+          key: ${{ env.CACHE_PREFIX }}${{ github.run_id }}-${{ github.run_attempt }}
+
+  consolidate:
+    needs: [plan, experiment]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PRIOR_RUNS: ${{ inputs.prior_runs }}
+      PROFILE: ${{ needs.plan.outputs.profile }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.18'
+          cache: pip
+          cache-dependency-path: requirements-group-a.lock
+      - run: python -m pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements-group-a.lock
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ga-*
+          path: results/current
+      - name: Recover outputs from authorized prior runs
+        if: env.PRIOR_RUNS != ''
+        run: |
+          IFS=, read -ra runs <<< "$PRIOR_RUNS"
+          for run in "${runs[@]}"; do
+            gh run download "$run" --pattern 'ga-*' --dir "results/$run"
+          done
+      - run: python consolidate_group_a.py --root results --output consolidated --profile "$PROFILE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: T12-Grupo-A-${{ needs.plan.outputs.profile }}-${{ github.run_attempt }}
+          path: consolidated/
+          retention-days: 30

@@ -1,0 +1,1327 @@
+[
+  {
+    "experiment": "a1-external",
+    "seed": 42,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+    "source": {
+      "dataset": "MoMTSim",
+      "doi": "10.17632/zhj366m53p.2",
+      "version": 2,
+      "publisher_page": "https://data.mendeley.com/datasets/zhj366m53p/2",
+      "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+      "bytes": 366397921,
+      "sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+      "source": "Mendeley Data v2 \u2014 user/publisher supplied file",
+      "not_t12_generated_data": true,
+      "originality_attested_by_researcher": false,
+      "publisher_catalog_file": {
+        "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+        "file_id": "8a68b93f-5121-4510-bb6d-7862cd0776df",
+        "size": 366397921,
+        "source_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zhj366m53p/files/8a68b93f-5121-4510-bb6d-7862cd0776df/file_downloaded"
+      },
+      "matches_publisher_sha256": true,
+      "license": "CC BY 4.0"
+    },
+    "coverage": {
+      "original_rows": 202980,
+      "retained_rows": 120177,
+      "n_users_with_warmup": 132,
+      "n_user_coverage": 0.0015994571539356339,
+      "fraud_in_train_audit_only": 14238,
+      "fraud_in_validation": 4440,
+      "fraud_in_test": 4198,
+      "n_features_raw": 6,
+      "n_features_hybrid": 10,
+      "missing_from_original_t12": [
+        "device_novelty_user",
+        "location_novelty_user"
+      ],
+      "phases": {
+        "warmup": {
+          "users": 132,
+          "rows": 22353,
+          "positives": 5309,
+          "prevalence": 0.23750726971771127,
+          "first": "0.0",
+          "last": "38.0"
+        },
+        "train": {
+          "users": 123,
+          "rows": 57548,
+          "positives": 14238,
+          "prevalence": 0.24741085702370194,
+          "first": "39.0",
+          "last": "134.0"
+        },
+        "validation": {
+          "users": 100,
+          "rows": 19870,
+          "positives": 4440,
+          "prevalence": 0.22345244086562657,
+          "first": "135.0",
+          "last": "163.0"
+        },
+        "test": {
+          "users": 93,
+          "rows": 20406,
+          "positives": 4198,
+          "prevalence": 0.2057238067235127,
+          "first": "164.0",
+          "last": "192.0"
+        }
+      },
+      "phases_pre_eligibility": {
+        "warmup": {
+          "users": 16687,
+          "rows": 38960,
+          "positives": 21816,
+          "prevalence": 0.559958932238193,
+          "first": "0",
+          "last": "38"
+        },
+        "train": {
+          "users": 41150,
+          "rows": 98764,
+          "positives": 55279,
+          "prevalence": 0.5597079907658661,
+          "first": "39",
+          "last": "134"
+        },
+        "validation": {
+          "users": 12487,
+          "rows": 32348,
+          "positives": 16832,
+          "prevalence": 0.5203412884876963,
+          "first": "135",
+          "last": "163"
+        },
+        "test": {
+          "users": 12533,
+          "rows": 32908,
+          "positives": 16635,
+          "prevalence": 0.505500182326486,
+          "first": "164",
+          "last": "192"
+        }
+      }
+    },
+    "training_policy": "label-blind possibly contaminated",
+    "sender_fraction": 0.05
+  },
+  {
+    "experiment": "a1-external",
+    "seed": 43,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+    "source": {
+      "dataset": "MoMTSim",
+      "doi": "10.17632/zhj366m53p.2",
+      "version": 2,
+      "publisher_page": "https://data.mendeley.com/datasets/zhj366m53p/2",
+      "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+      "bytes": 366397921,
+      "sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+      "source": "Mendeley Data v2 \u2014 user/publisher supplied file",
+      "not_t12_generated_data": true,
+      "originality_attested_by_researcher": false,
+      "publisher_catalog_file": {
+        "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+        "file_id": "8a68b93f-5121-4510-bb6d-7862cd0776df",
+        "size": 366397921,
+        "source_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zhj366m53p/files/8a68b93f-5121-4510-bb6d-7862cd0776df/file_downloaded"
+      },
+      "matches_publisher_sha256": true,
+      "license": "CC BY 4.0"
+    },
+    "coverage": {
+      "original_rows": 202980,
+      "retained_rows": 120177,
+      "n_users_with_warmup": 132,
+      "n_user_coverage": 0.0015994571539356339,
+      "fraud_in_train_audit_only": 14238,
+      "fraud_in_validation": 4440,
+      "fraud_in_test": 4198,
+      "n_features_raw": 6,
+      "n_features_hybrid": 10,
+      "missing_from_original_t12": [
+        "device_novelty_user",
+        "location_novelty_user"
+      ],
+      "phases": {
+        "warmup": {
+          "users": 132,
+          "rows": 22353,
+          "positives": 5309,
+          "prevalence": 0.23750726971771127,
+          "first": "0.0",
+          "last": "38.0"
+        },
+        "train": {
+          "users": 123,
+          "rows": 57548,
+          "positives": 14238,
+          "prevalence": 0.24741085702370194,
+          "first": "39.0",
+          "last": "134.0"
+        },
+        "validation": {
+          "users": 100,
+          "rows": 19870,
+          "positives": 4440,
+          "prevalence": 0.22345244086562657,
+          "first": "135.0",
+          "last": "163.0"
+        },
+        "test": {
+          "users": 93,
+          "rows": 20406,
+          "positives": 4198,
+          "prevalence": 0.2057238067235127,
+          "first": "164.0",
+          "last": "192.0"
+        }
+      },
+      "phases_pre_eligibility": {
+        "warmup": {
+          "users": 16687,
+          "rows": 38960,
+          "positives": 21816,
+          "prevalence": 0.559958932238193,
+          "first": "0",
+          "last": "38"
+        },
+        "train": {
+          "users": 41150,
+          "rows": 98764,
+          "positives": 55279,
+          "prevalence": 0.5597079907658661,
+          "first": "39",
+          "last": "134"
+        },
+        "validation": {
+          "users": 12487,
+          "rows": 32348,
+          "positives": 16832,
+          "prevalence": 0.5203412884876963,
+          "first": "135",
+          "last": "163"
+        },
+        "test": {
+          "users": 12533,
+          "rows": 32908,
+          "positives": 16635,
+          "prevalence": 0.505500182326486,
+          "first": "164",
+          "last": "192"
+        }
+      }
+    },
+    "training_policy": "label-blind possibly contaminated",
+    "sender_fraction": 0.05
+  },
+  {
+    "experiment": "a1-external",
+    "seed": 44,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "data_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+    "source": {
+      "dataset": "MoMTSim",
+      "doi": "10.17632/zhj366m53p.2",
+      "version": 2,
+      "publisher_page": "https://data.mendeley.com/datasets/zhj366m53p/2",
+      "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+      "bytes": 366397921,
+      "sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+      "source": "Mendeley Data v2 \u2014 user/publisher supplied file",
+      "not_t12_generated_data": true,
+      "originality_attested_by_researcher": false,
+      "publisher_catalog_file": {
+        "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+        "file_id": "8a68b93f-5121-4510-bb6d-7862cd0776df",
+        "size": 366397921,
+        "source_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zhj366m53p/files/8a68b93f-5121-4510-bb6d-7862cd0776df/file_downloaded"
+      },
+      "matches_publisher_sha256": true,
+      "license": "CC BY 4.0"
+    },
+    "coverage": {
+      "original_rows": 202980,
+      "retained_rows": 120177,
+      "n_users_with_warmup": 132,
+      "n_user_coverage": 0.0015994571539356339,
+      "fraud_in_train_audit_only": 14238,
+      "fraud_in_validation": 4440,
+      "fraud_in_test": 4198,
+      "n_features_raw": 6,
+      "n_features_hybrid": 10,
+      "missing_from_original_t12": [
+        "device_novelty_user",
+        "location_novelty_user"
+      ],
+      "phases": {
+        "warmup": {
+          "users": 132,
+          "rows": 22353,
+          "positives": 5309,
+          "prevalence": 0.23750726971771127,
+          "first": "0.0",
+          "last": "38.0"
+        },
+        "train": {
+          "users": 123,
+          "rows": 57548,
+          "positives": 14238,
+          "prevalence": 0.24741085702370194,
+          "first": "39.0",
+          "last": "134.0"
+        },
+        "validation": {
+          "users": 100,
+          "rows": 19870,
+          "positives": 4440,
+          "prevalence": 0.22345244086562657,
+          "first": "135.0",
+          "last": "163.0"
+        },
+        "test": {
+          "users": 93,
+          "rows": 20406,
+          "positives": 4198,
+          "prevalence": 0.2057238067235127,
+          "first": "164.0",
+          "last": "192.0"
+        }
+      },
+      "phases_pre_eligibility": {
+        "warmup": {
+          "users": 16687,
+          "rows": 38960,
+          "positives": 21816,
+          "prevalence": 0.559958932238193,
+          "first": "0",
+          "last": "38"
+        },
+        "train": {
+          "users": 41150,
+          "rows": 98764,
+          "positives": 55279,
+          "prevalence": 0.5597079907658661,
+          "first": "39",
+          "last": "134"
+        },
+        "validation": {
+          "users": 12487,
+          "rows": 32348,
+          "positives": 16832,
+          "prevalence": 0.5203412884876963,
+          "first": "135",
+          "last": "163"
+        },
+        "test": {
+          "users": 12533,
+          "rows": 32908,
+          "positives": 16635,
+          "prevalence": 0.505500182326486,
+          "first": "164",
+          "last": "192"
+        }
+      }
+    },
+    "training_policy": "label-blind possibly contaminated",
+    "sender_fraction": 0.05
+  },
+  {
+    "experiment": "a1-external",
+    "seed": 45,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+    "source": {
+      "dataset": "MoMTSim",
+      "doi": "10.17632/zhj366m53p.2",
+      "version": 2,
+      "publisher_page": "https://data.mendeley.com/datasets/zhj366m53p/2",
+      "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+      "bytes": 366397921,
+      "sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+      "source": "Mendeley Data v2 \u2014 user/publisher supplied file",
+      "not_t12_generated_data": true,
+      "originality_attested_by_researcher": false,
+      "publisher_catalog_file": {
+        "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+        "file_id": "8a68b93f-5121-4510-bb6d-7862cd0776df",
+        "size": 366397921,
+        "source_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zhj366m53p/files/8a68b93f-5121-4510-bb6d-7862cd0776df/file_downloaded"
+      },
+      "matches_publisher_sha256": true,
+      "license": "CC BY 4.0"
+    },
+    "coverage": {
+      "original_rows": 202980,
+      "retained_rows": 120177,
+      "n_users_with_warmup": 132,
+      "n_user_coverage": 0.0015994571539356339,
+      "fraud_in_train_audit_only": 14238,
+      "fraud_in_validation": 4440,
+      "fraud_in_test": 4198,
+      "n_features_raw": 6,
+      "n_features_hybrid": 10,
+      "missing_from_original_t12": [
+        "device_novelty_user",
+        "location_novelty_user"
+      ],
+      "phases": {
+        "warmup": {
+          "users": 132,
+          "rows": 22353,
+          "positives": 5309,
+          "prevalence": 0.23750726971771127,
+          "first": "0.0",
+          "last": "38.0"
+        },
+        "train": {
+          "users": 123,
+          "rows": 57548,
+          "positives": 14238,
+          "prevalence": 0.24741085702370194,
+          "first": "39.0",
+          "last": "134.0"
+        },
+        "validation": {
+          "users": 100,
+          "rows": 19870,
+          "positives": 4440,
+          "prevalence": 0.22345244086562657,
+          "first": "135.0",
+          "last": "163.0"
+        },
+        "test": {
+          "users": 93,
+          "rows": 20406,
+          "positives": 4198,
+          "prevalence": 0.2057238067235127,
+          "first": "164.0",
+          "last": "192.0"
+        }
+      },
+      "phases_pre_eligibility": {
+        "warmup": {
+          "users": 16687,
+          "rows": 38960,
+          "positives": 21816,
+          "prevalence": 0.559958932238193,
+          "first": "0",
+          "last": "38"
+        },
+        "train": {
+          "users": 41150,
+          "rows": 98764,
+          "positives": 55279,
+          "prevalence": 0.5597079907658661,
+          "first": "39",
+          "last": "134"
+        },
+        "validation": {
+          "users": 12487,
+          "rows": 32348,
+          "positives": 16832,
+          "prevalence": 0.5203412884876963,
+          "first": "135",
+          "last": "163"
+        },
+        "test": {
+          "users": 12533,
+          "rows": 32908,
+          "positives": 16635,
+          "prevalence": 0.505500182326486,
+          "first": "164",
+          "last": "192"
+        }
+      }
+    },
+    "training_policy": "label-blind possibly contaminated",
+    "sender_fraction": 0.05
+  },
+  {
+    "experiment": "a1-external",
+    "seed": 46,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+    "source": {
+      "dataset": "MoMTSim",
+      "doi": "10.17632/zhj366m53p.2",
+      "version": 2,
+      "publisher_page": "https://data.mendeley.com/datasets/zhj366m53p/2",
+      "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+      "bytes": 366397921,
+      "sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+      "source": "Mendeley Data v2 \u2014 user/publisher supplied file",
+      "not_t12_generated_data": true,
+      "originality_attested_by_researcher": false,
+      "publisher_catalog_file": {
+        "filename": "MoMTSim_20240722202413_1000_dataset.csv",
+        "file_id": "8a68b93f-5121-4510-bb6d-7862cd0776df",
+        "size": 366397921,
+        "source_sha256": "99fd07c3a9d3c4bd6d3462240058ca19d0d9e9284683f78bf77542ff7fcc05e7",
+        "download_url": "https://data.mendeley.com/public-files/datasets/zhj366m53p/files/8a68b93f-5121-4510-bb6d-7862cd0776df/file_downloaded"
+      },
+      "matches_publisher_sha256": true,
+      "license": "CC BY 4.0"
+    },
+    "coverage": {
+      "original_rows": 202980,
+      "retained_rows": 120177,
+      "n_users_with_warmup": 132,
+      "n_user_coverage": 0.0015994571539356339,
+      "fraud_in_train_audit_only": 14238,
+      "fraud_in_validation": 4440,
+      "fraud_in_test": 4198,
+      "n_features_raw": 6,
+      "n_features_hybrid": 10,
+      "missing_from_original_t12": [
+        "device_novelty_user",
+        "location_novelty_user"
+      ],
+      "phases": {
+        "warmup": {
+          "users": 132,
+          "rows": 22353,
+          "positives": 5309,
+          "prevalence": 0.23750726971771127,
+          "first": "0.0",
+          "last": "38.0"
+        },
+        "train": {
+          "users": 123,
+          "rows": 57548,
+          "positives": 14238,
+          "prevalence": 0.24741085702370194,
+          "first": "39.0",
+          "last": "134.0"
+        },
+        "validation": {
+          "users": 100,
+          "rows": 19870,
+          "positives": 4440,
+          "prevalence": 0.22345244086562657,
+          "first": "135.0",
+          "last": "163.0"
+        },
+        "test": {
+          "users": 93,
+          "rows": 20406,
+          "positives": 4198,
+          "prevalence": 0.2057238067235127,
+          "first": "164.0",
+          "last": "192.0"
+        }
+      },
+      "phases_pre_eligibility": {
+        "warmup": {
+          "users": 16687,
+          "rows": 38960,
+          "positives": 21816,
+          "prevalence": 0.559958932238193,
+          "first": "0",
+          "last": "38"
+        },
+        "train": {
+          "users": 41150,
+          "rows": 98764,
+          "positives": 55279,
+          "prevalence": 0.5597079907658661,
+          "first": "39",
+          "last": "134"
+        },
+        "validation": {
+          "users": 12487,
+          "rows": 32348,
+          "positives": 16832,
+          "prevalence": 0.5203412884876963,
+          "first": "135",
+          "last": "163"
+        },
+        "test": {
+          "users": 12533,
+          "rows": 32908,
+          "positives": 16635,
+          "prevalence": 0.505500182326486,
+          "first": "164",
+          "last": "192"
+        }
+      }
+    },
+    "training_policy": "label-blind possibly contaminated",
+    "sender_fraction": 0.05
+  },
+  {
+    "experiment": "a1-internal",
+    "seed": 42,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "ede97c19ba1540607e7b6d801b8bff71e1ef359b674476c1a87a5fd3285a5f0d",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 42
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:22:27.444466132",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:19:39.166875227",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:01:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:17:20.507272304",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a1-internal",
+    "seed": 43,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "data_sha256": "7fa0a4592f6a36a04462c5112d6bd7ee1635b4e56d21bc09b1b3e5fd5e29f57b",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 43
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:49:06.015380527",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:26:39.847232781",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:06:43.262567294",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:01:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a1-internal",
+    "seed": 44,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "60be926d249bab3ff6761e0c860648580a2893f1844c0693498166af186dedba",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 44
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:18:16.933755950",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:14:00.157816330",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:14:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:25:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a1-internal",
+    "seed": 45,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "e5a1c325b9e25263742bcec606c3bd30ada90797a556519ddd49e81b74d61780",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 45
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:26:37.791335967",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:32:26.486354972",
+        "last": "2026-03-20 23:59:42.926930611"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:08:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:20:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a1-internal",
+    "seed": 46,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "60e28f260114f01cb5a3bc5b3c201d74729d59ca59fc12d0cf2c38b680287310",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 46
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:54:53.861730240",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:13:18.324510665",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:02:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:08:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a2",
+    "seed": 42,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "data_sha256": "ede97c19ba1540607e7b6d801b8bff71e1ef359b674476c1a87a5fd3285a5f0d",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 42
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:22:27.444466132",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:19:39.166875227",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:01:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:17:20.507272304",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a2",
+    "seed": 43,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "data_sha256": "7fa0a4592f6a36a04462c5112d6bd7ee1635b4e56d21bc09b1b3e5fd5e29f57b",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 43
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:49:06.015380527",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:26:39.847232781",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:06:43.262567294",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:01:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a2",
+    "seed": 44,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "data_sha256": "60be926d249bab3ff6761e0c860648580a2893f1844c0693498166af186dedba",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 44
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:18:16.933755950",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:14:00.157816330",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:14:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:25:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a2",
+    "seed": 45,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "data_sha256": "e5a1c325b9e25263742bcec606c3bd30ada90797a556519ddd49e81b74d61780",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 45
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:26:37.791335967",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:32:26.486354972",
+        "last": "2026-03-20 23:59:42.926930611"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:08:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:20:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  },
+  {
+    "experiment": "a2",
+    "seed": 46,
+    "commit": "400d95107f5e0814e2876982fde61a46e390e92e",
+    "tuning": "full",
+    "bootstrap": 1000,
+    "smoke": false,
+    "python": "3.13.18",
+    "run_id": "46549909111",
+    "run_attempt": "1",
+    "dependencies": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.18.1",
+      "torch": "2.10.0+cpu",
+      "matplotlib": "3.10.8"
+    },
+    "system": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+    "data_sha256": "60e28f260114f01cb5a3bc5b3c201d74729d59ca59fc12d0cf2c38b680287310",
+    "users": 500,
+    "n_transactions": 50000,
+    "training_policy": "normal-only",
+    "simulator": {
+      "n_users": 500,
+      "transactions_per_user": 100,
+      "warmup_per_user": 30,
+      "train_per_user": 49,
+      "val_per_user": 10,
+      "test_per_user": 11,
+      "anomaly_rate_val": 0.02,
+      "anomaly_rate_test": 0.02,
+      "seed": 46
+    },
+    "phases": {
+      "warmup": {
+        "users": 500,
+        "rows": 15000,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-01-01 00:54:53.861730240",
+        "last": "2026-01-30 23:58:59"
+      },
+      "train": {
+        "users": 500,
+        "rows": 24500,
+        "positives": 0,
+        "prevalence": 0.0,
+        "first": "2026-02-01 00:13:18.324510665",
+        "last": "2026-03-20 23:58:59"
+      },
+      "validation": {
+        "users": 500,
+        "rows": 5000,
+        "positives": 100,
+        "prevalence": 0.02,
+        "first": "2026-03-21 00:02:00",
+        "last": "2026-03-30 23:58:59"
+      },
+      "test": {
+        "users": 500,
+        "rows": 5500,
+        "positives": 110,
+        "prevalence": 0.02,
+        "first": "2026-04-01 00:08:00",
+        "last": "2026-04-11 23:58:59"
+      }
+    }
+  }
+]
